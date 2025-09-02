@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizador de Tarefas - TDAH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1 class="title">📋 Organizador de Tarefas</h1>
+                <div class="subtitle">Feito especialmente para pessoas com TDAH</div>
+            </div>
+            <div class="header-controls">
+                <button id="statsBtn" class="btn-secondary" title="Ver Estatísticas">📊 Stats</button>
+                <button id="focusModeBtn" class="btn-secondary">🎯 Modo Foco</button>
+                <button id="themeToggle" class="theme-toggle" aria-label="Alternar tema">🌙</button>
+            </div>
+        </header>
+
+        <!-- Quick Stats Bar -->
+        <div class="stats-bar" id="statsBar">
+            <div class="stat-item">
+                <span class="stat-number" id="totalTasks">0</span>
+                <span class="stat-label">Total</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="completedTasks">0</span>
+                <span class="stat-label">Concluídas</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="pendingTasks">0</span>
+                <span class="stat-label">Pendentes</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="completionRate">0%</span>
+                <span class="stat-label">Taxa de Conclusão</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="totalTime">0h</span>
+                <span class="stat-label">Tempo Total</span>
+            </div>
+        </div>
+
+        <!-- Task Input -->
+        <section class="task-input-section">
+            <div class="input-group">
+                <div class="input-wrapper">
+                    <input type="text" id="taskInput" placeholder="Digite sua nova tarefa..." maxlength="100">
+                    <div class="input-hint">💡 Dica: Pressione Enter para adicionar rapidamente</div>
+                </div>
+                <div class="task-options">
+                    <select id="taskPriority" class="priority-select">
+                        <option value="low">🟢 Baixa</option>
+                        <option value="medium" selected>🟡 Média</option>
+                        <option value="high">🔴 Alta</option>
+                    </select>
+                    <select id="taskCategory" class="category-select">
+                        <option value="geral">📋 Geral</option>
+                        <option value="trabalho">💼 Trabalho</option>
+                        <option value="pessoal">🏠 Pessoal</option>
+                        <option value="estudo">📚 Estudo</option>
+                        <option value="saude">❤️ Saúde</option>
+                    </select>
+                </div>
+                <button id="addTaskBtn" class="btn-primary">➕ Adicionar Tarefa</button>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <button id="clearCompletedBtn" class="btn-action" title="Limpar tarefas concluídas">🧹 Limpar Concluídas</button>
+            <button id="sortTasksBtn" class="btn-action" title="Ordenar por prioridade">📶 Ordenar</button>
+            <button id="exportTasksBtn" class="btn-action" title="Exportar tarefas">📤 Exportar</button>
+            <button id="importTasksBtn" class="btn-action" title="Importar tarefas">📥 Importar</button>
+        </div>
+
+        <!-- Focus Mode Controls -->
+        <div class="focus-controls" id="focusControls" style="display: none;">
+            <div class="focus-header">
+                <h3>🎯 Modo Foco Ativo</h3>
+                <p>Concentre-se em uma tarefa por vez</p>
+            </div>
+            <div class="focus-navigation">
+                <button id="prevTaskBtn" class="btn-nav" title="Tarefa anterior">⬅️</button>
+                <span id="taskCounter" class="task-counter">1 de 1</span>
+                <button id="nextTaskBtn" class="btn-nav" title="Próxima tarefa">➡️</button>
+            </div>
+            <button id="exitFocusBtn" class="btn-secondary">📋 Ver Todas as Tarefas</button>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="filter-controls" id="filterControls">
+            <div class="filter-group">
+                <label>Filtrar por:</label>
+                <select id="statusFilter">
+                    <option value="all">Todas</option>
+                    <option value="pending">Pendentes</option>
+                    <option value="completed">Concluídas</option>
+                </select>
+                <select id="priorityFilter">
+                    <option value="all">Todas as Prioridades</option>
+                    <option value="high">Alta Prioridade</option>
+                    <option value="medium">Média Prioridade</option>
+                    <option value="low">Baixa Prioridade</option>
+                </select>
+                <select id="categoryFilter">
+                    <option value="all">Todas as Categorias</option>
+                    <option value="trabalho">Trabalho</option>
+                    <option value="pessoal">Pessoal</option>
+                    <option value="estudo">Estudo</option>
+                    <option value="saude">Saúde</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Tasks List -->
+        <main class="tasks-container" id="tasksContainer">
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">🎯</div>
+                <h3>Nenhuma tarefa ainda</h3>
+                <p>Adicione sua primeira tarefa para começar a se organizar!</p>
+                <div class="empty-tips">
+                    <h4>💡 Dicas para usar melhor:</h4>
+                    <ul>
+                        <li>Use o <strong>Modo Foco</strong> para se concentrar em uma tarefa</li>
+                        <li>Defina prioridades para suas tarefas</li>
+                        <li>Use o cronômetro para controlar o tempo</li>
+                        <li>Atalhos: <kbd>Ctrl+N</kbd> nova tarefa, <kbd>Ctrl+F</kbd> modo foco</li>
+                    </ul>
+                </div>
+            </div>
+            <ul class="tasks-list" id="tasksList"></ul>
+        </main>
+
+        <!-- Progress Bar -->
+        <div class="progress-section" id="progressSection" style="display: none;">
+            <div class="progress-header">
+                <span>Progresso do Dia</span>
+                <span id="progressText">0 de 0 tarefas concluídas</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>Desenvolvido para foco, por quem entende TDAH 💚</p>
+                <div class="footer-links">
+                    <span>Atalhos: </span>
+                    <kbd>Ctrl+N</kbd> Nova tarefa • 
+                    <kbd>Ctrl+F</kbd> Modo foco • 
+                    <kbd>Ctrl+D</kbd> Alternar tema
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Hidden file input for import -->
+    <input type="file" id="fileInput" accept=".json" style="display: none;">
+
+    <!-- Notification container -->
+    <div id="notifications" class="notifications-container"></div>
+
+    <!-- Fullscreen Timer Overlay -->
+    <div id="fullscreenTimer" class="fullscreen-timer-overlay" style="display: none;">
+        <div class="fullscreen-timer-content">
+            <div class="fullscreen-timer-header">
+                <h2 id="fullscreenTaskTitle">Tarefa em Andamento</h2>
+                <button id="closeFullscreenTimer" class="close-fullscreen-btn" title="Fechar tela cheia">✕</button>
+            </div>
+            
+            <div class="fullscreen-timer-display" id="fullscreenTimerDisplay">00:00:00</div>
+            
+            <div class="fullscreen-timer-controls">
+                <button id="fullscreenStartBtn" class="fullscreen-timer-btn start" title="Iniciar">▶️</button>
+                <button id="fullscreenPauseBtn" class="fullscreen-timer-btn pause" title="Pausar">⏸️</button>
+                <button id="fullscreenResetBtn" class="fullscreen-timer-btn reset" title="Reiniciar">🔄</button>
+            </div>
+            
+            <div class="fullscreen-timer-info">
+                <div class="timer-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Categoria</span>
+                        <span id="fullscreenTaskCategory" class="stat-value">Geral</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Prioridade</span>
+                        <span id="fullscreenTaskPriority" class="stat-value">Média</span>
+                    </div>
+                </div>
+                
+                <div class="timer-tips">
+                    <p>💡 <strong>Dica:</strong> Mantenha o foco na sua tarefa atual</p>
+                    <p>🎯 Pressione <kbd>Esc</kbd> para sair da tela cheia</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
